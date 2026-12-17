@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Obsidian Starlight — Companion userChrome.css for Mozilla Firefox
+   ==========================================================================
+   Adds crisp 1px tab contours and focus accents that static WebExtension
+   themes cannot express natively:
+     - Active tab:   1px solid dark gold/amber contour (#a87b2d)
+     - Inactive tab: 1px solid dark purple contour (#3e2559) with hover lift
+     - URL bar:      1px solid dark gold/amber focus contour (#a87b2d)
+
+   Installation:
+     1. Open about:config and set
+        toolkit.legacyUserProfileCustomizations.stylesheets = true
+     2. Open about:support -> Profile Directory -> Open Directory
+     3. Copy this file into <profile>/chrome/userChrome.css
+     4. Restart Firefox
+   ========================================================================== */
+
+:root {
+  --os-obsidian-bg: #101011;
+  --os-tab-active-bg: #18161d;
+  --os-tab-active-border: #a87b2d;
+  --os-tab-active-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(168, 123, 45, 0.14);
+
+  --os-tab-inactive-border: #3e2559;
+  --os-tab-hover-bg: rgba(40, 27, 56, 0.42);
+  --os-tab-hover-border: #5b3882;
+
+  --os-urlbar-border: #271c36;
+  --os-urlbar-focus-bg: #121116;
+  --os-urlbar-focus-border: #a87b2d;
+  --os-urlbar-focus-shadow: 0 0 0 1px rgba(168, 123, 45, 0.25);
+
+  --os-transition-fast: 140ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Tab Strip Contours
+   -------------------------------------------------------------------------- */
+
+/* Base tab transition for smooth hover & selection changes */
+.tabbrowser-tab .tab-background {
+  transition:
+    border-color var(--os-transition-fast),
+    background-color var(--os-transition-fast),
+    box-shadow var(--os-transition-fast) !important;
+}
+
+/* Active tab: crisp dark gold/amber 1px contour with subtle elevation */
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--os-tab-active-bg) !important;
+  border: 1px solid var(--os-tab-active-border) !important;
+  box-shadow: var(--os-tab-active-shadow) !important;
+}
+
+/* Inactive tabs: subtle dark purple 1px contour */
+.tabbrowser-tab:not([selected="true"]) .tab-background {
+  border: 1px solid var(--os-tab-inactive-border) !important;
+}
+
+/* Inactive tab hover state: brighter purple border and soft plum tint */
+.tabbrowser-tab:not([selected="true"]):hover .tab-background {
+  background-color: var(--os-tab-hover-bg) !important;
+  border-color: var(--os-tab-hover-border) !important;
+}
+
+/* Multiselect tabs: harmonize with the purple/gold palette */
+.tabbrowser-tab[multiselected="true"]:not([selected="true"]) .tab-background {
+  background-color: var(--os-tab-hover-bg) !important;
+  border: 1px solid var(--os-tab-hover-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   URL Bar & Search Bar Focus Contour
+   -------------------------------------------------------------------------- */
+
+#urlbar > #urlbar-background,
+#searchbar {
+  border: 1px solid var(--os-urlbar-border) !important;
+  transition:
+    border-color var(--os-transition-fast),
+    background-color var(--os-transition-fast),
+    box-shadow var(--os-transition-fast) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open="true"] > #urlbar-background,
+#searchbar:focus-within {
+  background-color: var(--os-urlbar-focus-bg) !important;
+  border: 1px solid var(--os-urlbar-focus-border) !important;
+  box-shadow: var(--os-urlbar-focus-shadow) !important;
+  outline: none !important;
+}

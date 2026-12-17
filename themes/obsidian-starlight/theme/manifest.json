@@ -1,0 +1,56 @@
+{
+  "manifest_version": 2,
+  "name": "Obsidian Starlight",
+  "version": "1.0.0",
+  "description": "A minimalist obsidian dark theme for Mozilla Firefox with a sparse starlight header, subtle dark purple right-edge glow, and refined dark gold/amber accents.",
+  "icons": {
+    "96": "icons/icon-96.png"
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/header.png"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#101011",
+      "frame_inactive": "#0c0c0d",
+      "tab_background_text": "#9e9eac",
+      "tab_selected": "#18161d",
+      "tab_text": "#e8e4da",
+      "tab_line": "#a87b2d",
+      "tab_loading": "#c49134",
+      "toolbar": "#141417",
+      "toolbar_text": "#e6e2d8",
+      "toolbar_field": "#0d0d0f",
+      "toolbar_field_text": "#e6e2d8",
+      "toolbar_field_border": "#271c36",
+      "toolbar_field_border_focus": "#a87b2d",
+      "toolbar_field_focus": "#121116",
+      "toolbar_field_highlight": "#3b2452",
+      "toolbar_field_highlight_text": "#f0ece2",
+      "toolbar_top_separator": "#1d1726",
+      "toolbar_bottom_separator": "#1c1724",
+      "toolbar_vertical_separator": "#2a2038",
+      "icons": "#c8c5bc",
+      "icons_attention": "#c49134",
+      "button_background_hover": "#231b2e",
+      "button_background_active": "#2f2140",
+      "popup": "#141318",
+      "popup_text": "#e6e2d8",
+      "popup_border": "#3e2559",
+      "popup_highlight": "#281b38",
+      "popup_highlight_text": "#f2eee4",
+      "sidebar": "#111114",
+      "sidebar_text": "#dcd8ce",
+      "sidebar_border": "#271c36",
+      "sidebar_highlight": "#281b38",
+      "sidebar_highlight_text": "#f2eee4",
+      "ntp_background": "#101011",
+      "ntp_text": "#e6e2d8",
+      "ntp_card_background": "#17161c"
+    }
+  }
+}

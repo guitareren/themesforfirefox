@@ -39,7 +39,7 @@ COL_SMOKE_FOCUS = (184, 180, 173)   # #b8b4ad  toolbar_field_border_focus
 COL_ATTENTION = (166, 139, 208)     # #a68bd0  icons_attention
 COL_STAR_WHITE = (244, 242, 238)    # #f4f2ee  icon emblem core
 COL_PURPLE_BORDER = (62, 37, 89)    # #3e2559
-COL_PURPLE_HOVER = (91, 56, 130)    # #5b3882
+COL_PURPLE_LIGHT = (91, 56, 130)    # #5b3882
 COL_URL_BG = (18, 17, 22)           # #121116
 COL_URL_BORDER = (39, 28, 54)       # #271c36
 COL_SEP_TOP = (29, 23, 38)          # #1d1726
@@ -371,7 +371,7 @@ def generate_preview(header_img: Image.Image) -> None:
     font_card_hex = load_font(13, bold=False)
     font_footer = load_font(12, bold=False)
 
-    # Tabs: Active + 3 inactive (theme-only look, no userChrome.css)
+    # Tabs: Active + 3 inactive
     tabs = [
         {"title": "Obsidian Starlight — GitHub", "state": "active", "dot": COL_SMOKE_BRIGHT},
         {"title": "MDN Web Docs", "state": "inactive", "dot": (122, 106, 146)},
@@ -552,7 +552,7 @@ def generate_preview(header_img: Image.Image) -> None:
         ("Obsidian Frame", "#101011", COL_OBSIDIAN, COL_URL_BORDER),
         ("Right-Edge Glow", "#1c1128", COL_PURPLE_GLOW, COL_PURPLE_BORDER),
         ("Smoke White Accent", "#cfcbc4", COL_SMOKE, COL_SMOKE_FOCUS),
-        ("Popup Purple Border", "#3e2559", COL_PURPLE_BORDER, COL_PURPLE_HOVER),
+        ("Popup Purple Border", "#3e2559", COL_PURPLE_BORDER, COL_PURPLE_LIGHT),
     ]
     card_w = 228
     card_h = 112

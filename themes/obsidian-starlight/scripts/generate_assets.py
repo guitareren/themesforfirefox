@@ -33,8 +33,11 @@ COL_OBSIDIAN = (16, 16, 17)         # #101011
 COL_PURPLE_GLOW = (28, 17, 40)      # #1c1128
 COL_TOOLBAR = (20, 20, 23)          # #141417
 COL_TAB_SELECTED = (24, 22, 29)     # #18161d
-COL_GOLD = (168, 123, 45)           # #a87b2d
-COL_GOLD_BRIGHT = (196, 145, 52)    # #c49134
+COL_SMOKE = (207, 203, 196)         # #cfcbc4  tab_line
+COL_SMOKE_BRIGHT = (228, 225, 218)  # #e4e1da  tab_loading
+COL_SMOKE_FOCUS = (184, 180, 173)   # #b8b4ad  toolbar_field_border_focus
+COL_ATTENTION = (166, 139, 208)     # #a68bd0  icons_attention
+COL_STAR_WHITE = (244, 242, 238)    # #f4f2ee  icon emblem core
 COL_PURPLE_BORDER = (62, 37, 89)    # #3e2559
 COL_PURPLE_HOVER = (91, 56, 130)    # #5b3882
 COL_URL_BG = (18, 17, 22)           # #121116
@@ -49,7 +52,7 @@ COL_NTP_CARD = (23, 22, 28)         # #17161c
 
 STAR_SILVER_BRIGHT = (216, 216, 230)  # #d8d8e6
 STAR_SILVER_SOFT = (180, 180, 196)    # #b4b4c4
-STAR_WARM_GOLD = (200, 150, 62)       # #c8963e
+STAR_SMOKE_WARM = (206, 202, 194)     # #cecac2
 
 
 @dataclass(frozen=True)
@@ -126,7 +129,7 @@ def generate_stars(
         elif color_roll < 0.85:
             color = STAR_SILVER_SOFT
         else:
-            color = STAR_WARM_GOLD
+            color = STAR_SMOKE_WARM
             opacity = min(opacity, rng.uniform(0.26, 0.46))
 
         stars.append(Star(x=x, y=y, radius=radius, color=color, opacity=opacity, halo=halo))
@@ -268,10 +271,10 @@ def generate_icon() -> None:
     overlay = Image.new("RGBA", (w, w), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # Soft dark-gold glow behind center star
+    # Soft smoke white glow behind center star
     glow = Image.new("RGBA", (w, w), (0, 0, 0, 0))
     glow_draw = ImageDraw.Draw(glow)
-    glow_draw.ellipse((w * 0.24, w * 0.24, w * 0.76, w * 0.76), fill=(*COL_GOLD, 65))
+    glow_draw.ellipse((w * 0.24, w * 0.24, w * 0.76, w * 0.76), fill=(*COL_SMOKE, 48))
     glow = glow.filter(ImageFilter.GaussianBlur(radius=28))
     img = Image.alpha_composite(img, glow)
 
@@ -279,23 +282,23 @@ def generate_icon() -> None:
     specks = [
         (0.24, 0.28, 5.5, STAR_SILVER_BRIGHT, 190),
         (0.75, 0.25, 4.5, STAR_SILVER_SOFT, 165),
-        (0.28, 0.74, 4.0, STAR_WARM_GOLD, 150),
+        (0.28, 0.74, 4.0, STAR_SMOKE_WARM, 150),
         (0.76, 0.70, 6.0, STAR_SILVER_BRIGHT, 185),
-        (0.64, 0.34, 3.2, STAR_WARM_GOLD, 135),
+        (0.64, 0.34, 3.2, STAR_SMOKE_WARM, 135),
     ]
     for fx, fy, sr, scol, sa in specks:
         sx, sy = fx * w, fy * w
         draw.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(*scol, sa))
 
     # Central 4-point starlight emblem
-    draw_four_point_star(draw, w / 2, w / 2, outer_r=92, inner_r=22, fill=(*COL_GOLD_BRIGHT, 235))
-    draw_four_point_star(draw, w / 2, w / 2, outer_r=62, inner_r=14, fill=(*COL_TEXT_PRIMARY, 245))
+    draw_four_point_star(draw, w / 2, w / 2, outer_r=92, inner_r=22, fill=(*COL_SMOKE_FOCUS, 225))
+    draw_four_point_star(draw, w / 2, w / 2, outer_r=62, inner_r=14, fill=(*COL_STAR_WHITE, 250))
 
-    # Crisp 1.5px (6px at 4x) dark gold border
+    # Crisp 1.5px (6px at 4x) smoke white border
     draw.rounded_rectangle(
         (pad + 3, pad + 3, w - pad - 3, w - pad - 3),
         radius=74,
-        outline=(*COL_GOLD, 235),
+        outline=(*COL_SMOKE, 190),
         width=6,
     )
 
@@ -368,11 +371,11 @@ def generate_preview(header_img: Image.Image) -> None:
     font_card_hex = load_font(13, bold=False)
     font_footer = load_font(12, bold=False)
 
-    # Tabs: Active + 3 inactive (one hovered)
+    # Tabs: Active + 3 inactive (theme-only look, no userChrome.css)
     tabs = [
-        {"title": "Obsidian Starlight — GitHub", "state": "active", "dot": COL_GOLD_BRIGHT},
+        {"title": "Obsidian Starlight — GitHub", "state": "active", "dot": COL_SMOKE_BRIGHT},
         {"title": "MDN Web Docs", "state": "inactive", "dot": (122, 106, 146)},
-        {"title": "Firefox Add-ons (Hover)", "state": "hover", "dot": (146, 114, 186)},
+        {"title": "Firefox Add-ons", "state": "inactive", "dot": (146, 114, 186)},
         {"title": "New Tab", "state": "inactive", "dot": (110, 110, 124)},
     ]
 
@@ -384,40 +387,16 @@ def generate_preview(header_img: Image.Image) -> None:
     for tab in tabs:
         box = (tab_x, tab_y, tab_x + tab_w, tab_y + tab_h)
         if tab["state"] == "active":
-            # Subtle outer glow around active tab
-            wdraw.rounded_rectangle(
-                (box[0] - 1, box[1] - 1, box[2] + 1, box[3] + 1),
-                radius=8,
-                outline=(*COL_GOLD, 60),
-                width=1,
-            )
             wdraw.rounded_rectangle(
                 box,
                 radius=7,
                 fill=(*COL_TAB_SELECTED, 255),
-                outline=(*COL_GOLD, 255),
+                outline=(*COL_SMOKE, 150),
                 width=1,
             )
             text_col = (*COL_TEXT_PRIMARY, 255)
             tfont = font_tab_active
-        elif tab["state"] == "hover":
-            wdraw.rounded_rectangle(
-                box,
-                radius=7,
-                fill=(40, 27, 56, 118),
-                outline=(*COL_PURPLE_HOVER, 255),
-                width=1,
-            )
-            text_col = (214, 210, 224, 255)
-            tfont = font_tab
         else:
-            wdraw.rounded_rectangle(
-                box,
-                radius=7,
-                fill=(18, 17, 21, 95),
-                outline=(*COL_PURPLE_BORDER, 255),
-                width=1,
-            )
             text_col = (*COL_TEXT_MUTED, 255)
             tfont = font_tab
 
@@ -498,14 +477,14 @@ def generate_preview(header_img: Image.Image) -> None:
     wdraw.rounded_rectangle(
         (url_x0 - 1, url_y0 - 1, url_x1 + 1, url_y1 + 1),
         radius=8,
-        outline=(*COL_GOLD, 72),
+        outline=(*COL_SMOKE_FOCUS, 60),
         width=1,
     )
     wdraw.rounded_rectangle(
         (url_x0, url_y0, url_x1, url_y1),
         radius=7,
         fill=(*COL_URL_BG, 255),
-        outline=(*COL_GOLD, 255),
+        outline=(*COL_SMOKE_FOCUS, 255),
         width=1,
     )
 
@@ -523,9 +502,9 @@ def generate_preview(header_img: Image.Image) -> None:
         fill=(*COL_TEXT_TOOLBAR, 255),
     )
 
-    # Bookmark star inside URL bar (right side) in dark gold attention color
+    # Bookmark star inside URL bar (right side) in purple attention color
     draw_four_point_star(
-        wdraw, url_x1 - 18, mid_y, outer_r=7, inner_r=2.8, fill=(*COL_GOLD_BRIGHT, 230)
+        wdraw, url_x1 - 18, mid_y, outer_r=7, inner_r=2.8, fill=(*COL_ATTENTION, 230)
     )
 
     # Right toolbar icons (downloads, puzzle/extensions, menu)
@@ -557,14 +536,14 @@ def generate_preview(header_img: Image.Image) -> None:
     # Centered Emblem + Title
     cx = win_w // 2
     emblem_y = ntp_y0 + 58
-    draw_four_point_star(wdraw, cx, emblem_y, outer_r=18, inner_r=4.5, fill=(*COL_GOLD_BRIGHT, 235))
-    draw_four_point_star(wdraw, cx, emblem_y, outer_r=11, inner_r=2.5, fill=(*COL_TEXT_PRIMARY, 245))
+    draw_four_point_star(wdraw, cx, emblem_y, outer_r=18, inner_r=4.5, fill=(*COL_SMOKE_FOCUS, 225))
+    draw_four_point_star(wdraw, cx, emblem_y, outer_r=11, inner_r=2.5, fill=(*COL_STAR_WHITE, 250))
 
     title_text = "Obsidian Starlight"
     tb = wdraw.textbbox((0, 0), title_text, font=font_title)
     wdraw.text((cx - (tb[2] - tb[0]) // 2, ntp_y0 + 90), title_text, font=font_title, fill=(*COL_TEXT_PRIMARY, 255))
 
-    sub_text = "Minimalist obsidian dark theme for Mozilla Firefox with subtle starlight & refined contours"
+    sub_text = "Minimalist obsidian dark theme for Mozilla Firefox with sparse starlight & smoke white accents"
     sb = wdraw.textbbox((0, 0), sub_text, font=font_sub)
     wdraw.text((cx - (sb[2] - sb[0]) // 2, ntp_y0 + 132), sub_text, font=font_sub, fill=(*COL_TEXT_MUTED, 235))
 
@@ -572,8 +551,8 @@ def generate_preview(header_img: Image.Image) -> None:
     cards = [
         ("Obsidian Frame", "#101011", COL_OBSIDIAN, COL_URL_BORDER),
         ("Right-Edge Glow", "#1c1128", COL_PURPLE_GLOW, COL_PURPLE_BORDER),
-        ("Active Gold Contour", "#a87b2d", COL_GOLD, COL_GOLD),
-        ("Inactive Purple Contour", "#3e2559", COL_PURPLE_BORDER, COL_PURPLE_HOVER),
+        ("Smoke White Accent", "#cfcbc4", COL_SMOKE, COL_SMOKE_FOCUS),
+        ("Popup Purple Border", "#3e2559", COL_PURPLE_BORDER, COL_PURPLE_HOVER),
     ]
     card_w = 228
     card_h = 112
@@ -607,7 +586,7 @@ def generate_preview(header_img: Image.Image) -> None:
         wdraw.text((x0 + 16, y0 + 84), hex_code, font=font_card_hex, fill=(*COL_TEXT_MUTED, 230))
 
     # Subtle footer legend
-    footer_text = "WebExtension Theme (MV2)  •  Companion userChrome.css  •  2560x200 Starlight Header"
+    footer_text = "WebExtension Theme (MV2)  •  2560x200 Starlight Header"
     fb = wdraw.textbbox((0, 0), footer_text, font=font_footer)
     wdraw.text(
         (cx - (fb[2] - fb[0]) // 2, win_h - 38),

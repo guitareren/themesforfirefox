@@ -1,0 +1,78 @@
+{
+  "manifest_version": 2,
+  "name": "Starry Village",
+  "version": "1.0.0",
+  "description": "A Van Gogh Starry Night inspired Mozilla Firefox theme with glowing multi-story village houses rising behind a frosted midnight address bar, pine-framed side cottages, and a radiant golden crescent moon.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "starry-village@themesforfirefox"
+    }
+  },
+  "icons": {
+    "96": "icons/icon-96.png"
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/crescent-moon.png",
+      "additional_backgrounds": [
+        "images/pine-forest.png",
+        "images/village-houses.png",
+        "images/night-sky-tile.png"
+      ]
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark",
+      "additional_backgrounds_alignment": [
+        "left top",
+        "center top",
+        "center top"
+      ],
+      "additional_backgrounds_tiling": [
+        "no-repeat",
+        "no-repeat",
+        "repeat-x"
+      ]
+    },
+    "colors": {
+      "frame": "#071a38",
+      "frame_inactive": "#051329",
+      "tab_background_text": "#ffffff",
+      "tab_selected": "rgba(6, 18, 42, 0.78)",
+      "tab_text": "#fffbe6",
+      "tab_line": "#f2e176",
+      "tab_loading": "#f2e176",
+      "tab_background_separator": "rgba(210, 228, 244, 0.26)",
+      "toolbar": "rgba(5, 16, 38, 0.05)",
+      "toolbar_text": "#f4f8ff",
+      "toolbar_field": "rgba(6, 18, 42, 0.30)",
+      "toolbar_field_text": "#ffffff",
+      "toolbar_field_border": "rgba(234, 218, 103, 0.42)",
+      "toolbar_field_focus": "rgba(6, 18, 42, 0.88)",
+      "toolbar_field_text_focus": "#ffffff",
+      "toolbar_field_border_focus": "#f2e176",
+      "toolbar_field_highlight": "#d8a113",
+      "toolbar_field_highlight_text": "#06142e",
+      "toolbar_top_separator": "rgba(0, 0, 0, 0)",
+      "toolbar_bottom_separator": "rgba(234, 218, 103, 0.25)",
+      "toolbar_vertical_separator": "rgba(165, 195, 203, 0.22)",
+      "icons": "#ffffff",
+      "icons_attention": "#f5e47a",
+      "button_background_hover": "rgba(189, 215, 229, 0.24)",
+      "button_background_active": "rgba(234, 218, 103, 0.30)",
+      "popup": "#091e42",
+      "popup_text": "#edf3fc",
+      "popup_border": "#275188",
+      "popup_highlight": "#1e4d86",
+      "popup_highlight_text": "#fff6cc",
+      "sidebar": "#071a38",
+      "sidebar_text": "#e6effa",
+      "sidebar_border": "#1a3d6e",
+      "sidebar_highlight": "#1c4c85",
+      "sidebar_highlight_text": "#fff6cc",
+      "ntp_background": "#071836",
+      "ntp_card_background": "#0e2752",
+      "ntp_text": "#edf3fc"
+    }
+  }
+}

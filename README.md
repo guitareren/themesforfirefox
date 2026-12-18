@@ -10,6 +10,10 @@ A minimalist obsidian-dark theme featuring a sparse starlight header banner (`25
 
 ![Obsidian Starlight Preview](themes/obsidian-starlight/assets/preview.png)
 
+<a href="https://addons.mozilla.org/firefox/addon/obsidian-starlight/"><img src="assets/badges/get-the-addon.png" alt="Get the Add-on for Firefox" height="60"></a>
+
+[![Version on Firefox Add-ons](https://img.shields.io/amo/v/obsidian-starlight?label=Firefox%20Add-ons&color=3e2559)](https://addons.mozilla.org/firefox/addon/obsidian-starlight/)
+
 - [Obsidian Starlight Documentation & Installation](themes/obsidian-starlight/README.md)
 
 ## Repository Structure
@@ -18,6 +22,8 @@ Each theme is self-contained under `themes/<theme-name>/` with its own manifest,
 
 ```text
 themesforfirefox/
+├── assets/
+│   └── badges/                # Official "Get the Add-on" button
 ├── themes/
 │   └── obsidian-starlight/
 │       ├── assets/            # Preview mockups

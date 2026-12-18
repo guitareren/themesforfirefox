@@ -2,6 +2,10 @@
 
 A minimalist, obsidian-dark Mozilla Firefox theme featuring a sparse starlight header banner that smoothly transitions into a deep purple right-edge glow, paired with soft smoke white accents and dark purple details.
 
+<a href="https://addons.mozilla.org/firefox/addon/obsidian-starlight/"><img src="../../assets/badges/get-the-addon.png" alt="Get the Add-on for Firefox" height="60"></a>
+
+[![Version on Firefox Add-ons](https://img.shields.io/amo/v/obsidian-starlight?label=Firefox%20Add-ons&color=3e2559)](https://addons.mozilla.org/firefox/addon/obsidian-starlight/)
+
 ![Obsidian Starlight Preview](assets/preview.png)
 
 ## Features
@@ -32,6 +36,12 @@ A minimalist, obsidian-dark Mozilla Firefox theme featuring a sparse starlight h
 
 ## Installation
 
+### Firefox Add-ons (Recommended)
+
+Install the signed theme with one click from [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/obsidian-starlight/). Updates are delivered automatically.
+
+<a href="https://addons.mozilla.org/firefox/addon/obsidian-starlight/"><img src="../../assets/badges/get-the-addon.png" alt="Get the Add-on for Firefox" height="60"></a>
+
 ### Quick Local Test (Temporary Add-on)
 
 Works identically on Linux, Windows, and macOS without signing:
@@ -42,7 +52,7 @@ Works identically on Linux, Windows, and macOS without signing:
 
 > Temporary add-ons remain active until Firefox is restarted.
 
-### Permanent Installation (`.xpi`)
+### Build From Source (`.xpi`)
 
 1. Build the `.xpi` archive from `themes/obsidian-starlight/`:
 
@@ -51,8 +61,8 @@ Works identically on Linux, Windows, and macOS without signing:
    ```
 
    This validates `theme/manifest.json` and creates `dist/obsidian-starlight-firefox.xpi`.
-2. **Standard Firefox Release**: Release builds of Firefox require add-ons to be signed by Mozilla before permanent installation. Submit `dist/obsidian-starlight-firefox.xpi` to the [Mozilla Add-ons Developer Hub (AMO)](https://addons.mozilla.org/developers/) (either publicly listed or self-distributed) to download a signed `.xpi`, then drag and drop it into Firefox or install it via `about:addons` -> gear icon -> **Install Add-on From File...**.
-3. **Firefox Developer Edition / Nightly / Unbranded ESR**: Open `about:config`, set `xpinstall.signatures.required` to `false`, then install `dist/obsidian-starlight-firefox.xpi` via `about:addons` -> gear icon -> **Install Add-on From File...**.
+2. The locally built archive is unsigned, so standard Firefox releases only accept it as a temporary add-on (see above). For a permanent install, use the signed version from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/obsidian-starlight/).
+3. **Firefox Developer Edition / Nightly / ESR**: Open `about:config`, set `xpinstall.signatures.required` to `false`, then install the archive via `about:addons` -> gear icon -> **Install Add-on From File...**.
 
 ## Customization & Rebuild
 

@@ -2,11 +2,9 @@
 
 A Van Gogh *Starry Night* inspired Mozilla Firefox theme featuring a panoramic painted header where glowing village houses rise behind a translucent address bar, flanked by pine trees, small cottages, and a golden crescent moon.
 
-<!-- Uncomment once the Firefox Add-ons listing is live:
 <a href="https://addons.mozilla.org/firefox/addon/starry-village/"><img src="../../assets/badges/get-the-addon.png" alt="Get the Add-on for Firefox" height="60"></a>
 
 [![Version on Firefox Add-ons](https://img.shields.io/amo/v/starry-village?label=Firefox%20Add-ons&color=1c5091)](https://addons.mozilla.org/firefox/addon/starry-village/)
--->
 
 ![Starry Village Preview](assets/preview.png)
 
@@ -42,9 +40,11 @@ A Van Gogh *Starry Night* inspired Mozilla Firefox theme featuring a panoramic p
 
 ## Installation
 
-### Firefox Add-ons
+### Firefox Add-ons (Recommended)
 
-The theme is not listed on Firefox Add-ons yet. Until then, use one of the methods below.
+Install the signed theme with one click from [addons.mozilla.org](https://addons.mozilla.org/firefox/addon/starry-village/). Updates are delivered automatically.
+
+<a href="https://addons.mozilla.org/firefox/addon/starry-village/"><img src="../../assets/badges/get-the-addon.png" alt="Get the Add-on for Firefox" height="60"></a>
 
 ### Quick Local Test (Temporary Add-on)
 
@@ -65,7 +65,7 @@ Works identically on Linux, Windows, and macOS without signing:
    ```
 
    This validates `theme/manifest.json` and creates `dist/starry-village-firefox.xpi`.
-2. The locally built archive is unsigned, so standard Firefox releases only accept it as a temporary add-on (see above).
+2. The locally built archive is unsigned, so standard Firefox releases only accept it as a temporary add-on (see above). For a permanent install, use the signed version from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/starry-village/).
 3. **Firefox Developer Edition / Nightly / ESR**: Open `about:config`, set `xpinstall.signatures.required` to `false`, then install the archive via `about:addons` -> gear icon -> **Install Add-on From File...**.
 
 ## Customization & Rebuild
